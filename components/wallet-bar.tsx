@@ -30,11 +30,11 @@ export function WalletBar() {
   }
   return (
     <Card style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <View>
-        <T medium>{account.label && account.label !== account.address ? account.label : 'Connected'}</T>
-        <T size={12} mono muted>{short(account.address, 6)}  ·  {bal.data != null ? bal.data.toFixed(3) + ' SOL devnet' : '...'}</T>
+      <View style={{ flex: 1, paddingRight: 10 }}>
+        <T medium numberOfLines={1}>{account.label && account.label !== account.address ? account.label : 'Connected'}</T>
+        <T size={12} mono muted numberOfLines={1}>{short(account.address, 4)}  ·  {bal.data != null ? bal.data.toFixed(3) + ' SOL devnet' : '...'}</T>
       </View>
-      <Button kind="ghost" title="Disconnect" onPress={() => disconnect()} style={{ height: 38 }} />
+      <Button kind="ghost" title="Disconnect" onPress={() => disconnect()} style={{ height: 38, paddingHorizontal: 12 }} />
     </Card>
   )
 }

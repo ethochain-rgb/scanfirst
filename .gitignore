@@ -50,3 +50,6 @@ app-example
 .agents/
 # local env
 server/.env
+
+# build output
+/release

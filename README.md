@@ -47,7 +47,7 @@ Data is attributed as "On-chain data Powered by CoinGecko API" next to every dat
 
 - Scaffolded with `npx solana-mobile@latest create` from the official **expo-kit-minimal** template, which wires Mobile Wallet Adapter through `@solana-mobile/seeker-connect-react-native` and `@solana/kit`.
 - **Connect**: the wallet bar on the home screen and the report's sign button open the MWA wallet chooser (Phantom, Solflare, Seed Vault on Seeker, or the Fake Wallet).
-- **Sign**: *Sign scan* asks the wallet to sign (`signMessages`) a plain text attestation of the scan: token, verdict, each check's result, the data timestamp, the source and the signer. The app verifies the Ed25519 signature on the phone and keeps it in a local history, with a *Copy proof* button so anyone can verify it later.
+- **Sign**: *Sign scan* asks the wallet to sign (`signMessages`) a plain text attestation of the scan: token, verdict, each check's result, the data timestamp, the source and the signer. The app keeps the signature in a local history, with a *Copy proof* button (message plus signature) so anyone can verify it later. When the phone can check the Ed25519 signature against the wallet's key, the badge reads *Signed and verified on this phone*.
 - **Optional devnet receipt**: *Save on devnet* sends a Memo program transaction (`signAndSendTransactions`) that writes the verdict and the start of the attestation signature on devnet. A one tap devnet airdrop covers the fee.
 - Wallet actions run on **devnet**; token data is Solana **mainnet** via CoinGecko.
 

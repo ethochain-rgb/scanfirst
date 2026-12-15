@@ -27,8 +27,16 @@ android {
     buildTypes { release { signingConfig signingConfigs.scanfirstRelease } }
 }
 GRADLE
+# Keep rules for androidx.startup / WorkManager initializers (used by expo-background-task), in case minify is turned on.
+grep -q "androidx.startup.Initializer" android/app/proguard-rules.pro || cat >> android/app/proguard-rules.pro <<'PRO'
+-keep class * extends androidx.startup.Initializer { <init>(); }
+-keep class androidx.startup.** { *; }
+-keep class androidx.work.** { *; }
+-keep class * extends androidx.work.ListenableWorker { <init>(...); }
+PRO
 cd android
-./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 --no-daemon
+# Minify is off for release: R8 stripped the WorkManager initializer constructor and crashed the app on launch.
+./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 -Pandroid.enableMinifyInReleaseBuilds=false -Pandroid.enableShrinkResourcesInReleaseBuilds=false --no-daemon --max-workers=4
 mkdir -p ../release
 cp app/build/outputs/apk/release/app-release.apk ../release/scanfirst.apk
 echo "APK: $(cd .. && pwd)/release/scanfirst.apk"
