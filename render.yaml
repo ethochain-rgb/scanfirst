@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: scanfirst-ethochain
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: echo "no dependencies"
+    startCommand: node index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: COINGECKO_PLAN
+        value: pro
+      - key: NODE_VERSION
+        value: "22"

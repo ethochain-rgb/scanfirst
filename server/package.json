@@ -1,0 +1,14 @@
+{
+  "name": "scanfirst-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/scan.test.js"
+  }
+}
