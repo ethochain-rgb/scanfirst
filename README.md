@@ -8,11 +8,11 @@ Team: [@EthoChain](https://x.com/EthoChain)
 
 **Download the APK:** [ScanFirst v1.0.0 (GitHub release)](https://github.com/ethochain-rgb/scanfirst/releases/tag/v1.0.0) · arm64-v8a and x86_64 · Android 7.0+
 
-| Home | Report | Checks and wallet | Watchlist |
-|---|---|---|---|
-| ![Home](docs/screens/1-home.png) | ![Report](docs/screens/2-report.png) | ![Checks](docs/screens/3-checks.png) | ![Watchlist](docs/screens/4-watchlist.png) |
+| Just launched token | Established token | Watchlist |
+|---|---|---|
+| ![High risk report](docs/screens/device-1-high-risk.png) | ![Mostly clear report](docs/screens/device-2-checks.png) | ![Watchlist](docs/screens/device-3-watchlist.png) |
 
-<sub>Screens rendered from this repo's React Native code at 390x844 (react-native-web preview, live CoinGecko data through the proxy) on 15 Dec 2026. The wallet flow runs only in the Android app; the demo video shows it on Android with the Fake Wallet.</sub>
+<sub>Screenshots from the Android emulator (Android 9, release APK, live CoinGecko data through the proxy) on 15 Dec 2026. The wallet flow in the demo video runs on the same emulator with the Fake Wallet.</sub>
 
 ## Why a phone
 
